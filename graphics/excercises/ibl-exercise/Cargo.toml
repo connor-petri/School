@@ -1,0 +1,25 @@
+[package]
+name = "ibl-exercise"
+version = "0.1.0"
+edition = "2021"
+description = "CS116A image-based lighting exercise: the miss case is the light (environment lookup, tone mapping, diffuse sampling)"
+# `cargo run` runs the exercise (src/main.rs). The instructor's reference
+# answer, if present, is a second binary: `cargo run --bin solution`.
+default-run = "ibl-exercise"
+
+[dependencies]
+# macroquad gives us a window and input for free. It also RE-EXPORTS the
+# `glam` linear-algebra types (Vec3, vec3(), ...), so
+# `use macroquad::prelude::*` gives you the same glam API used in the lecture
+# decks -- no separate `glam` dependency needed.
+macroquad = "0.4"
+# Only used to decode the Radiance .hdr environment map (same `image` version
+# macroquad already builds, with the HDR decoder switched on).
+image = { version = "0.24", default-features = false, features = ["hdr"] }
+
+# This demo ray traces every pixel on the CPU, every frame, so optimize even
+# in debug -- otherwise it crawls on student laptops.
+[profile.dev]
+opt-level = 3
+[profile.dev.package."*"]
+opt-level = 3
